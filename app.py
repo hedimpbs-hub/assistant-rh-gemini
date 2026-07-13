@@ -5,11 +5,11 @@ import pandas as pd
 import gradio as gr
 from google import genai
 
-# 1. Connexion sécurisée à l'IA via la variable d'environnement standard
+# 1. Connexion sécurisée à l'IA via la variable d'environnement de Render
 API_KEY = os.environ.get('GEMINI_API_KEY')
 
 if not API_KEY:
-    raise ValueError("❌ Erreur : La variable d'environement 'GEMINI_API_KEY' n'est pas configurée.")
+    raise ValueError("❌ Erreur : La variable d'environnement 'GEMINI_API_KEY' n'est pas configurée.")
 
 client = genai.Client(api_key=API_KEY)
 
@@ -98,7 +98,7 @@ with gr.Blocks(theme=gr.themes.Soft(), title="Tri de CV Intelligent") as appli_w
         outputs=[composant_tableau, composant_excel]
     )
 
-# Lancement de l'application
+# Lancement de l'application adapté à Render
 if __name__ == "__main__":
-    # En local, share=True est optionnel. L'application sera dispo sur http://localhost:7860
-    appli_web.launch(share=False)
+    port = int(os.environ.get("PORT", 7860))
+    # appli_web.launch(server_name="0.0.0.0", server_port=port, share=False)
